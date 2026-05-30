@@ -1,0 +1,107 @@
+graph TB
+    %% MediRoute Pro — System Architecture
+
+    subgraph CLIENT["🖥️ Frontend (React + Vite)"]
+        LOGIN[Login Page<br/>JWT Auth]
+        ADMIN_DASH[Admin Dashboard<br/>Charts + Stats]
+        DRIVER_DASH[Driver Dashboard<br/>My Tasks + Status Update]
+        HOSPITAL_DASH[Hospital Portal<br/>My Deliveries + ETA]
+        OPTIMIZER[Route Optimizer<br/>Naive vs GA Comparison]
+        MAP[Live Route Map<br/>Leaflet + GPS]
+        TRACKING[Live Tracking<br/>Auto-refresh 5s]
+        INVENTORY[Medical Inventory<br/>20 Items + Expiry]
+        REQUESTS[Request System<br/>Approve / Reject]
+        LOGS[Employee Logs<br/>Activity History]
+        NOTIFS[Notifications<br/>Real-time Alerts]
+    end
+
+    subgraph API["⚙️ Backend (Node.js + Express)"]
+        AUTH_ROUTE["/api/auth<br/>Login + JWT Generation"]
+        DASH_ROUTE["/api/dashboard<br/>Aggregated Stats"]
+        DEL_ROUTE["/api/deliveries<br/>CRUD + Status Update"]
+        DRV_ROUTE["/api/drivers<br/>Fleet Data"]
+        VEH_ROUTE["/api/vehicles<br/>Vehicle Specs"]
+        HOSP_ROUTE["/api/hospitals<br/>Client Data"]
+        INV_ROUTE["/api/inventory<br/>Stock + Expiry"]
+        REQ_ROUTE["/api/requests<br/>Driver Requests"]
+        TRACK_ROUTE["/api/tracking<br/>Simulated GPS"]
+        LOG_ROUTE["/api/logs<br/>Activity Logs"]
+        NOTIF_ROUTE["/api/notifications<br/>Alert System"]
+        BACKUP_ROUTE["/api/backup<br/>Cloud Sync"]
+    end
+
+    subgraph MIDDLEWARE["🔐 Middleware"]
+        JWT_AUTH[JWT Verification]
+        ROLE_CHECK[Role-Based Access<br/>admin / driver / hospital]
+    end
+
+    subgraph DATABASE["🗄️ Database (In-Memory)"]
+        USERS[(Users<br/>15 accounts)]
+        DRIVERS_DB[(Drivers<br/>9 profiles)]
+        VEHICLES_DB[(Vehicles<br/>12 units)]
+        HOSPITALS_DB[(Hospitals<br/>10 facilities)]
+        DELIVERIES_DB[(Deliveries<br/>30 orders)]
+        ITEMS_DB[(Medical Items<br/>20 products)]
+        REQUESTS_DB[(Requests<br/>10 entries)]
+        LOGS_DB[(Logs<br/>50 entries)]
+        NOTIFS_DB[(Notifications<br/>30 alerts)]
+    end
+
+    subgraph SOLVER["🧠 Optimization Engine (Python)"]
+        NAIVE[Naive Solver<br/>Greedy + Nearest Neighbor]
+        GA[Advanced Solver<br/>Genetic Algorithm + 2-opt]
+        MODELS[Domain Models<br/>Vehicle, Driver, Route]
+        INSTANCE[Instance Builder<br/>14 Delivery Points]
+    end
+
+    %% Client → API connections
+    LOGIN --> AUTH_ROUTE
+    ADMIN_DASH --> DASH_ROUTE
+    DRIVER_DASH --> DEL_ROUTE
+    HOSPITAL_DASH --> DEL_ROUTE
+    OPTIMIZER --> DASH_ROUTE
+    MAP --> TRACK_ROUTE
+    TRACKING --> TRACK_ROUTE
+    INVENTORY --> INV_ROUTE
+    REQUESTS --> REQ_ROUTE
+    LOGS --> LOG_ROUTE
+    NOTIFS --> NOTIF_ROUTE
+
+    %% API → Middleware
+    AUTH_ROUTE --> JWT_AUTH
+    DASH_ROUTE --> ROLE_CHECK
+    DEL_ROUTE --> ROLE_CHECK
+    DRV_ROUTE --> ROLE_CHECK
+    REQ_ROUTE --> ROLE_CHECK
+    TRACK_ROUTE --> ROLE_CHECK
+
+    %% Middleware → Database
+    ROLE_CHECK --> USERS
+    ROLE_CHECK --> DRIVERS_DB
+    ROLE_CHECK --> VEHICLES_DB
+    ROLE_CHECK --> HOSPITALS_DB
+    ROLE_CHECK --> DELIVERIES_DB
+    ROLE_CHECK --> ITEMS_DB
+    ROLE_CHECK --> REQUESTS_DB
+    ROLE_CHECK --> LOGS_DB
+    ROLE_CHECK --> NOTIFS_DB
+
+    %% Solver connections
+    OPTIMIZER --> NAIVE
+    OPTIMIZER --> GA
+    NAIVE --> MODELS
+    GA --> MODELS
+    MODELS --> INSTANCE
+
+    %% Styling
+    classDef frontend fill:#7c3aed,stroke:#5b21b6,color:#fff
+    classDef backend fill:#0891b2,stroke:#0e7490,color:#fff
+    classDef middleware fill:#d97706,stroke:#b45309,color:#fff
+    classDef database fill:#059669,stroke:#047857,color:#fff
+    classDef solver fill:#dc2626,stroke:#b91c1c,color:#fff
+
+    class LOGIN,ADMIN_DASH,DRIVER_DASH,HOSPITAL_DASH,OPTIMIZER,MAP,TRACKING,INVENTORY,REQUESTS,LOGS,NOTIFS frontend
+    class AUTH_ROUTE,DASH_ROUTE,DEL_ROUTE,DRV_ROUTE,VEH_ROUTE,HOSP_ROUTE,INV_ROUTE,REQ_ROUTE,TRACK_ROUTE,LOG_ROUTE,NOTIF_ROUTE,BACKUP_ROUTE backend
+    class JWT_AUTH,ROLE_CHECK middleware
+    class USERS,DRIVERS_DB,VEHICLES_DB,HOSPITALS_DB,DELIVERIES_DB,ITEMS_DB,REQUESTS_DB,LOGS_DB,NOTIFS_DB database
+    class NAIVE,GA,MODELS,INSTANCE solver

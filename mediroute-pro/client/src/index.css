@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cinzel:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-base: #0e0e12;
+  --bg-card: #151519;
+  --bg-elevated: #1a1a20;
+  --border: #222228;
+  --border-hover: #333340;
+  --text-primary: #f0eff4;
+  --text-secondary: #8a8a9a;
+  --text-muted: #55555f;
+  --accent: #8b5cf6;
+  --accent-glow: rgba(139, 92, 246, 0.15);
+}
+
+/* ============================================================
+   GLOBAL FOCUS RESET (UNLAYERED — beats Tailwind Preflight)
+   Removes the white focus outline that flashes on nav clicks.
+   ============================================================ */
+*,
+*::before,
+*::after {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+a:focus,
+a:focus-visible,
+button:focus,
+button:focus-visible,
+[tabindex]:focus,
+[tabindex]:focus-visible,
+div:focus,
+div:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+@layer base {
+  body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Kill default focus outlines (the white box on click) */
+  *,
+  *:focus,
+  *:focus-visible {
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a35;
+    border-radius: 10px;
+  }
+
+  select,
+  select option {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border) !important;
+  }
+
+  select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-glow);
+  }
+
+  select option:checked {
+    background-color: #2d1b69 !important;
+  }
+}
+
+@layer components {
+
+  /* Typography */
+  .heading {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .subheading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+  }
+
+  /* Cards — unified across all pages */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .card-hover {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .card-hover:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Buttons */
+  .btn {
+    @apply px-6 py-3 font-semibold rounded-xl transition-all duration-300 active:scale-[0.97];
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.25);
+  }
+
+  .btn:hover {
+    background: #7c3aed;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 font-medium rounded-xl transition-all duration-300;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-3.5 rounded-xl transition-all duration-200;
+    background: var(--bg-base);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  .input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  /* Badges */
+  .badge-urgent {
+    @apply px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider;
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+  }
+
+  .badge-medium {
+    @apply px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider;
+    background: rgba(245, 158, 11, 0.1);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+  }
+
+  .badge-low {
+    @apply px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider;
+    background: rgba(16, 185, 129, 0.1);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  /* Status pills */
+  .pill-active {
+    @apply px-2.5 py-0.5 rounded-md text-[9px] font-bold uppercase;
+    background: rgba(16, 185, 129, 0.1);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+  }
+
+  .pill-transit {
+    @apply px-2.5 py-0.5 rounded-md text-[9px] font-bold uppercase;
+    background: rgba(139, 92, 246, 0.1);
+    color: #c4b5fd;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+  }
+
+  .pill-pending {
+    @apply px-2.5 py-0.5 rounded-md text-[9px] font-bold uppercase;
+    background: rgba(245, 158, 11, 0.1);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.15);
+  }
+
+  /* Section spacing — unified */
+  .page-header {
+    @apply mb-8;
+  }
+
+  .page-title {
+    @apply heading text-xl text-white;
+  }
+
+  .page-subtitle {
+    @apply text-sm mt-1;
+    color: var(--text-muted);
+  }
+}

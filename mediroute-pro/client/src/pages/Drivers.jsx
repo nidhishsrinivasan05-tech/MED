@@ -11,7 +11,7 @@ export default function Drivers() {
     return (
         <div className="space-y-6">
             <h1 className="heading text-xl text-white">Driver Fleet</h1>
-            <p className="text-white/30 text-sm font-sans mt-1">9 active drivers across the fleet</p>
+            <p className="text-white/30 text-sm font-sans mt-1">{drivers.length} drivers across the fleet</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {drivers.map((d, i) => {
                     const img = getDriverImage(d.id)
@@ -26,13 +26,14 @@ export default function Drivers() {
                                 <div>
                                     <h4 className="font-semibold text-white text-sm font-sans">{d.name}</h4>
                                     <p className="text-[10px] text-white/30 font-mono">{d.id} • {d.vehicleId}</p>
+                                    {d.specialAbility && <p className="text-[10px] text-violet-400 font-semibold mt-0.5">⚡ {d.specialAbility}</p>}
                                 </div>
-                                <span className={`ml-auto px-2.5 py-0.5 rounded-md text-[9px] font-bold uppercase ${d.status === 'active' ? 'pill-active' : d.status === 'delivering' ? 'pill-transit' : 'pill-pending'}`}>{d.status}</span>
+                                <span className={`ml-auto px-2.5 py-0.5 rounded-md text-[9px] font-bold uppercase ${d.status === 'active' ? 'pill-active' : d.status === 'delivering' ? 'pill-transit' : d.status === 'fired' ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'pill-pending'}`}>{d.status}</span>
                             </div>
                             <div className="grid grid-cols-2 gap-2 text-xs text-white/40 font-sans">
                                 <div>Shift: {d.shiftStart}–{d.shiftEnd}</div>
                                 <div>Completed: <span className="text-white/60">{d.totalDeliveries}</span></div>
-                                <div>Rating: <span className="text-violet-300">{'★'.repeat(Math.round(d.rating))}</span></div>
+                                <div>Rating: <span className="text-violet-300">{'★'.repeat(Math.round(d.rating))}{'☆'.repeat(5 - Math.round(d.rating))}</span></div>
                                 <div>Today: <span className="text-white/60">{d.todayDeliveries}</span></div>
                             </div>
                         </motion.div>

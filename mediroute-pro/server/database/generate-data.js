@@ -55,27 +55,29 @@ const vehicles = [
 ];
 
 // ═══════════════════════════════════════════
-// DRIVERS (9 named + data)
+// DRIVERS (10 named + data)
 // ═══════════════════════════════════════════
-const driverNames = ['Anirudh', 'Homelander', 'Superman', 'Son Goku', 'Epstein', 'Diddy', 'Vegeta', 'Tom Cruise', 'Vin Diesel'];
-const statuses = ['active', 'active', 'active', 'delivering', 'active', 'on_break', 'active', 'delivering', 'active'];
-const ratings = [4.8, 4.9, 5.0, 4.7, 4.5, 4.6, 4.9, 4.7, 4.8];
-const totalDels = [247, 312, 389, 198, 156, 134, 298, 221, 267];
+const driverNames = ['Anirudh', 'Homelander', 'Superman', 'Son Goku', 'Epstein', 'Diddy', 'Vegeta', 'Tom Cruise', 'Vin Diesel', 'Woman'];
+const statuses = ['active', 'active', 'active', 'delivering', 'fired', 'on_break', 'active', 'delivering', 'active', 'active'];
+const ratings = [4.8, 4.9, 5.0, 4.7, 4.5, 4.6, 4.9, 4.7, 4.8, 1.0];
+const totalDels = [247, 312, 389, 198, 156, 134, 298, 221, 267, 12];
+const specialAbilities = ['Gooner', 'Milk', 'God of Hope', 'Powerful Driver', 'Kid Specialist', 'Baby Oil', 'Angry Issue', 'Stunt Driver', 'Family Driver', 'Bad Driver'];
 
 const drivers = driverNames.map((name, i) => ({
     id: `DRV${pad(i + 1)}`,
     name,
     status: statuses[i],
+    specialAbility: specialAbilities[i],
     vehicleId: vehicles[i % vehicles.length].id,
     lat: coord(48.86, 0.12),
     lon: coord(2.68, 0.25),
-    shiftStart: ['06:00', '06:30', '07:00', '07:00', '07:30', '08:00', '06:00', '06:30', '07:00'][i],
-    shiftEnd: ['14:30', '15:00', '15:30', '16:00', '16:00', '16:30', '14:00', '15:00', '15:30'][i],
+    shiftStart: ['06:00', '06:30', '07:00', '07:00', '07:30', '08:00', '06:00', '06:30', '07:00', '08:00'][i],
+    shiftEnd: ['14:30', '15:00', '15:30', '16:00', '16:00', '16:30', '14:00', '15:00', '15:30', '14:00'][i],
     rating: ratings[i],
     totalDeliveries: totalDels[i],
     todayDeliveries: rnd(2, 7),
     hoursWorked: +(rnd(5, 8) + Math.random()).toFixed(1),
-    avatar: ['🚗', '⚡', '🦸', '🐉', '🏎️', '🎵', '💪', '🎬', '🏁'][i],
+    avatar: ['🚗', '⚡', '🦸', '🐉', '🏎️', '🎵', '💪', '🎬', '🏁', '👩'][i],
 }));
 
 // ═══════════════════════════════════════════

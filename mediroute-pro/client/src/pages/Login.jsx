@@ -45,7 +45,7 @@ export default function Login({ onLogin }) {
                         <p className="text-center uppercase tracking-wider mb-2">All passwords: password123</p>
                         <p>👑 Admin: <span className="text-white/40">admin</span></p>
                         <p>🚗 Driver: <span className="text-white/40">anirudh, homelander, superman, songoku, vegeta...</span></p>
-                        <p>🏥 Hospital: <span className="text-white/40">citycare, medicoplus, apollo, greenlife, sunrise</span></p>
+                        <p>🏥 Hospital: <span className="text-white/40">pitie, necker, saintlouis, cochin, pompidou</span></p>
                     </div>
                 </div>
             </motion.div>

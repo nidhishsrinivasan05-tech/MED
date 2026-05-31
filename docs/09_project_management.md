@@ -161,7 +161,11 @@ Legend: █ = Active work  ▓ = Review/validation  ↓ = Dependency  ◆ = Dead
 | 10 | Improvements roadmap | Markdown | ✅ Done |
 | 11 | Project management plan | Markdown (this doc) | ✅ Done |
 | 12 | Final integrated report | Markdown | ✅ Done |
-| 13 | Presentation slides | (Separate) | Planned |
+| 13 | Presentation script | Markdown | ✅ Done |
+| 14 | Full web application (MediRoute Pro) | React + Node.js + Express | ✅ Done |
+| 15 | Architecture flow documentation | Markdown | ✅ Done |
+| 16 | Java Spring Boot backend (enterprise) | Java + Maven | ✅ Done |
+| 17 | Python FastAPI backend (optimizer) | Python + FastAPI | ✅ Done |
 
 
 ---
@@ -280,4 +284,65 @@ Tasks │
 
 Result: Project delivered ON TIME with all 13 deliverables complete.
         Slight acceleration in Weeks 3-4 due to efficient code reuse.
+```
+
+
+---
+
+## 9.13 Web Application (MediRoute Pro) — Additional Deliverable
+
+Beyond the academic deliverables, the team built a **full production-ready web application** to demonstrate the optimization system in action.
+
+### Application Stack
+
+| Layer | Technology | Purpose |
+|-------|-----------|---------|
+| Frontend | React 18 + Vite + TailwindCSS | 17 pages, role-based UI |
+| Backend (Demo) | Node.js + Express | REST API, JWT auth, in-memory DB |
+| Backend (Optimizer) | Python FastAPI | Runs naive + GA solvers |
+| Backend (Enterprise) | Java Spring Boot 3.2 | JPA + PostgreSQL option |
+| Maps | Leaflet + React-Leaflet | Route visualization |
+| Charts | Recharts | Dashboard KPIs |
+| Animations | Framer Motion | Page transitions |
+
+### Application Features Delivered
+
+| Feature | Description |
+|---------|-------------|
+| Multi-role authentication | Admin, Driver, Hospital — each with tailored UI |
+| Admin dashboard | KPI cards, delivery charts, fleet status, alerts |
+| Driver fleet management | 10 drivers with photos, ratings, special abilities, status |
+| Delivery CRUD | 30 deliveries with status tracking, assignment, filtering |
+| Live GPS tracking | Auto-refresh every 5 seconds |
+| Route map | Leaflet with animated polylines, color-coded markers |
+| Medical inventory | 20 items with stock levels, expiry alerts |
+| Request system | Driver requests (break, vehicle change, overtime, route) |
+| Hospital ordering | Hospitals can order supplies, admin approves/rejects |
+| Employee logs | Full activity history |
+| Notification system | Real-time alerts per role |
+| Cloud backup | Simulated backup sync |
+
+### Data Scale
+
+| Entity | Count |
+|--------|-------|
+| Users | 16 (1 admin + 10 drivers + 5 hospitals) |
+| Drivers | 10 |
+| Vehicles | 12 |
+| Hospitals | 10 (real French hospitals) |
+| Deliveries | 30 |
+| Medical Items | 20 |
+| Requests | 10 |
+| Logs | 50 |
+| Notifications | 30 |
+
+### How to Run
+
+```bash
+# One-click (Windows):
+start.bat
+
+# Manual:
+cd mediroute-pro/server && node index.js    # port 4000
+cd mediroute-pro/client && npm run dev      # port 5173
 ```

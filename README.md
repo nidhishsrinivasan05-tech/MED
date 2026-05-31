@@ -33,6 +33,8 @@ The platform manages:
 - **Route optimization** for medical deliveries (oxygen, vaccines, blood packs, plasma)
 - **Fleet management** (4 vehicle types: small, medium, large, electric)
 - **Driver scheduling** with certifications (ADR, GDP, Cold Chain, Permis C)
+- **10 drivers** with special abilities and status tracking (active, delivering, on_break, fired)
+- **10 drivers** with unique special abilities and status tracking
 - **Cold chain compliance** (ambient, refrigerated +2°C to +8°C, frozen -18°C to -25°C)
 - **Real-time tracking** with simulated GPS
 - **Multi-role access** (Admin, Driver, Hospital)
@@ -87,8 +89,8 @@ The platform manages:
     ┌─────────▼──────┐  ┌──────▼──────┐  ┌───────▼────────┐
     │  JWT Middleware │  │ Role-Based  │  │  In-Memory DB  │
     │  (Verify Token)│  │ Access Ctrl │  │                │
-    └────────────────┘  │ admin/driver│  │ • 15 Users     │
-                        │ /hospital   │  │ • 9 Drivers    │
+    └────────────────┘  │ admin/driver│  │ • 16 Users     │
+                        │ /hospital   │  │ • 10 Drivers   │
                         └─────────────┘  │ • 12 Vehicles  │
                                          │ • 10 Hospitals │
                                          │ • 30 Deliveries│
@@ -113,7 +115,7 @@ The platform manages:
     │                               └──────────────────────────────┘  │
     │                                                                  │
     │  Domain Models: Vehicle, Driver, DeliveryPoint, Route, Solution  │
-    │  Instance: 14 delivery points, 5 vehicles, 9 drivers (real GPS)  │
+    │  Instance: 14 delivery points, 5 vehicles, 10 drivers (real GPS) │
     └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -487,7 +489,7 @@ async def optimize(request: OptimizeRequest):
 | Landing | `Landing.jsx` | Animated home page with role-based navigation |
 | Dashboard | `AdminDashboard.jsx` | KPI cards, delivery charts, fleet status, critical alerts |
 | Deliveries | `Deliveries.jsx` | Full CRUD, status updates, assign drivers, search/filter |
-| Drivers | `Drivers.jsx` | Driver profiles with photos, ratings, status, vehicle info |
+| Drivers | `Drivers.jsx` | Driver profiles with photos, ratings, special abilities, status |
 | Live Tracking | `Tracking.jsx` | Auto-refreshing GPS positions (every 5 seconds) |
 | Route Map | `MapPage.jsx` | Leaflet map with animated delivery routes |
 | Inventory | `Inventory.jsx` | 20 medical items, stock levels, expiry countdown |
@@ -599,9 +601,13 @@ mvn spring-boot:run
 | `superman` | Driver | Personal tasks, route map |
 | `songoku` | Driver | Personal tasks, route map |
 | `vegeta` | Driver | Personal tasks, route map |
-| `citycare` | Hospital | Deliveries, order products, map |
-| `medicoplus` | Hospital | Deliveries, order products, map |
-| `apollo` | Hospital | Deliveries, order products, map |
+| `woman` | Driver | Personal tasks, route map |
+| `tomcruise` | Driver | Personal tasks, route map |
+| `vindiesel` | Driver | Personal tasks, route map |
+| `woman` | Driver | Personal tasks, route map |
+| `pitie` | Hospital | Deliveries, order products, map |
+| `necker` | Hospital | Deliveries, order products, map |
+| `saintlouis` | Hospital | Deliveries, order products, map |
 
 ### mediroute-app
 
